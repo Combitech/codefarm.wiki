@@ -1,27 +1,26 @@
-# Debug
-## segfault
+# segfault
 Enable coredumps in linux (per shell)
 ```
 ulimit -c unlimited
 ```
 When something crashes in that shell a `core` file is created.
 
-### Using GDB
+## Using GDB
 ```
 gdb /usr/bin/nodejs core
 ```
 The node binary is stripped and contains no debug info which means that debugging the coredump using this method doesn't give much unless the crash is within a debug-built module. If that is suspected, build that module using debug.
 
-### Using LLDB
-#### Installing lldb
+## Using LLDB
+### Install lldb
 ```
 sudo apt-get install lldb lldb-3.8-dev
 ```
-#### Install llnode for package
+### Install llnode for package
 ```
 npm install llnode
 ```
-#### Start debugging
+### Start debugging
 Generate memory maps
 ```
 node_modules/llnode/scripts/readelf2segments.py core > core.ranges
