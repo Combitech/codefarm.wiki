@@ -24,6 +24,13 @@ sudo apt-get install lldb lldb-3.8-dev
 npm install llnode
 ```
 #### Start debugging
+Generate memory maps
+```
+node_modules/llnode/scripts/readelf2segments.py core > core.ranges
+export LLNODE_RANGESFILE=core.ranges
+```
+
+Start lldb with core dump
 ```
 lldb -c core
 ```
