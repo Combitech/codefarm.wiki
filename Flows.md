@@ -10,7 +10,7 @@ For example a *baseline specification* with a *criteria* equal to `"step:CG:succ
 
 When a *step* is finished all type instances included in the baseline content that triggered the step is taged with a tag of the format `step:STEP_NAME:STEP_STATUS` (e.g. `step:CG:success`, `step:Test:fail`, ...)
 
-![CI Flow Class Diagram](http://yuml.me28c53aab)
+![CI Flow Class Diagram](http://yuml.me/28c53aab)
 
 ### Example
 The following simplified *baseline specifications* and *steps* represents the flow below
