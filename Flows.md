@@ -46,7 +46,8 @@ cd_flow_a
 
 ### Example
 The following simplified *baseline specifications* and *steps* represents the flow below
-![Example CI Flow](https://g.gravizo.com/source/g_ci_flow_ex_a?https%3A%2F%2Fraw.githubusercontent.com%2FCombitech%2Fcodefarm%2Fmaster%2FREADME.md)
+
+![Example CI Flow](http://yuml.me/diagram/scruffy/class/[Revision]-->[Gate], [Gate]-->[Test], [Gate]-->[Build])
 
 ```js
 specifications = [ {
