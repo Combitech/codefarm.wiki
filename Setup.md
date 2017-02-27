@@ -51,3 +51,5 @@ All services except *Mgmt* needs a config to go online. The config is owned by *
 cd src/scripts
 yarn create-config
 ```
+### Navigate to UI
+Navigate your browser to the UI on port 19898
