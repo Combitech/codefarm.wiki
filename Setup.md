@@ -45,6 +45,13 @@ Build and start using [docker-compose](https://docs.docker.com/compose/)
 cd src/scripts
 docker-compose up rabbitmq
 ```
+```
+Alternatively, build and run using docker
+```bash
+cd scr/containers/rabbitmq
+docker build -t codefarm/rabbitmq:0.0.0 .
+docker run codefarm/rabbitmq:0.0.0
+```
 
 ## Start Code Farm
 ### Start services (development mode)
