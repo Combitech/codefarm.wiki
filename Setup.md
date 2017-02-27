@@ -60,6 +60,7 @@ Execute `yarn start-rel` or `npm start-rel` in `src/app/*`
 ## Start using process manager [pm2](http://pm2.keymetrics.io/)
 pm2 start src/app/<component>/index.js --name <name> --node-args="--harmony_async_await" -- --bus amqp://localhost/codefarm
 
+You can now use pm2 stop, restart, logs to control the processes
 ## Configure
 All services except *Mgmt* needs a config to go online. The config is owned by *Mgmt*. Make sure *Mgmt* service is $
 ```bash
