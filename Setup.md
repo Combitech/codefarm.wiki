@@ -52,4 +52,4 @@ cd src/scripts
 yarn create-config
 ```
 ### Navigate to UI
-Navigate your browser to the UI on port 19898
+Navigate your browser to the UI on port 19898 on the machine where CodeFarm is set up
