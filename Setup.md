@@ -1,7 +1,7 @@
-== Set up codefarm ==
+## Set up codefarm
 
-=== Prerequisites ===
+### Prerequisites
 * Node and Yarn installed
 * Computer with open ports:
 
-=== Steps ===
+### Steps
