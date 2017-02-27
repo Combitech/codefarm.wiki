@@ -5,6 +5,7 @@
 * [Yarn 0.19.1](https://libraries.io/npm/yarn/0.19.1) (bug in later versions at the time of writing)
 * [docker-compose version 1.9.0](https://docs.docker.com/compose/install/) or later
 * [Codefarm](https://github.com/Combitech/codefarm/) repo cloned
+
 All following instructions assume CWD is CodeFarm $GIT_ROOT
 
 ## Install
