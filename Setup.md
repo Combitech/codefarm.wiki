@@ -62,10 +62,13 @@ Execute `yarn start-rel` or `npm start-rel` in `src/app/*`
 
 You can now use pm2 stop, restart, logs to control the processes
 ## Configure
+### Mgmt
 All services except *Mgmt* needs a config to go online. The config is owned by *Mgmt*. Make sure *Mgmt* service is $
 ```bash
 cd src/scripts
 yarn create-config
 ```
-### Further configuration in UI
+### Basic configuration in UI
 Navigate your browser to the UI on port 19898 on the machine where CodeFarm is set up
+#### Default log repo backend
+Create a log repo backend "Default" in Management -> Log Repository Backends
