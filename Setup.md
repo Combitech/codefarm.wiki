@@ -31,6 +31,13 @@ Build and start using [docker-compose](https://docs.docker.com/compose/)
 cd src/scripts
 docker-compose up mongo
 ```
+Alternatively, build and run using docker
+```bash
+cd scr/containers/mongo
+docker build -t codefarm/mongo:0.0.0 .
+docker run codefarm/mongo:0.0.0
+```
+
 ### RabbitMQ
 Install on host or run in docker `src/containers/rabbitmq/Dockerfile`.
 Build and start using [docker-compose](https://docs.docker.com/compose/)
