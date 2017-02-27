@@ -5,3 +5,5 @@
 * Computer with open ports:
 
 ### Steps
+* Clone [Codefarm](https://github.com/Combitech/codefarm/)
+
