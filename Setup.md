@@ -45,7 +45,6 @@ Build and start using [docker-compose](https://docs.docker.com/compose/)
 cd src/scripts
 docker-compose up rabbitmq
 ```
-```
 Alternatively, build and run using docker
 ```bash
 cd scr/containers/rabbitmq
