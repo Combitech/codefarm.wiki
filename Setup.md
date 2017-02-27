@@ -1,4 +1,14 @@
+# Setup
+
+## Prerequisites
+* [Node 7.3.0](https://nodejs.org/en/blog/release/v7.3.0/) or later
+* [Yarn 0.19.1](https://libraries.io/npm/yarn/0.19.1) (bug in later versions at the time of writing)
+
+## Codefarm repo
+* Clone [Codefarm](https://github.com/Combitech/codefarm/)
+
 ## Install
+
 ### Services
 Execute `yarn` or `npm install` in the following directories:
 * `src/app/*` (services)
