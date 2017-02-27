@@ -3,6 +3,7 @@
 ## Prerequisites
 * [Node 7.3.0](https://nodejs.org/en/blog/release/v7.3.0/) or later
 * [Yarn 0.19.1](https://libraries.io/npm/yarn/0.19.1) (bug in later versions at the time of writing)
+* [docker-compose version 1.9.0](https://docs.docker.com/compose/install/) or later
 
 ## Codefarm repo
 * Clone [Codefarm](https://github.com/Combitech/codefarm/)
@@ -42,6 +43,8 @@ docker-compose up rabbitmq
 ## Start Code Farm
 ### Start services (development mode)
 Execute `yarn start-dev` or `npm start-dev` in `src/app/*`
+### Start services (release mode)
+Execute `yarn start-rel` or `npm start-rel` in `src/app/*`
 
 ### Configure
 All services except *Mgmt* needs a config to go online. The config is owned by *Mgmt*. Make sure *Mgmt* service is $
