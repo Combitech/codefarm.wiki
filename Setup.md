@@ -58,7 +58,7 @@ Execute `yarn start-dev` or `npm start-dev` in `src/app/*`
 ### Start services (release mode)
 Execute `yarn start-rel` or `npm start-rel` in `src/app/*`
 ## Start using process manager [pm2](http://pm2.keymetrics.io/)
-pm2 start src/app/<component>/index.js --name <name> --node-args="--harmony_async_await" -- --bus amqp://localhost/codefarm
+`pm2 start src/app/<component>/index.js --name <name> --node-args="--harmony_async_await" -- --bus amqp://localhost/codefarm`
 
 You can now use pm2 stop, restart, logs to control the processes
 ## Configure
