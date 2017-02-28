@@ -30,7 +30,7 @@ See [pm2](http://pm2.keymetrics.io/)
 ## Git command line pull requests
 ### Install go runtime
 ```bash
-sudo apt-get install golang-go
+sudo apt install golang-go
 ```
 ### Install [hub](https://hub.github.com/)
 ```bash
