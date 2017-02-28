@@ -20,3 +20,8 @@
 
 ### Starting, stopping, deleting individual components
 See [http://pm2.keymetrics.io/](pm2)
+
+### Uploading new config (patched with auth data)
+```bash
+./create-config-with-auth
+```
