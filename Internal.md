@@ -19,7 +19,7 @@
 ```
 
 ### Starting, stopping, deleting individual components
-See [http://pm2.keymetrics.io/](pm2)
+See [pm2](http://pm2.keymetrics.io/)
 
 ### Uploading new config (patched with auth data)
 ```bash
