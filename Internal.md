@@ -1,22 +1,22 @@
-# Setup
+## Setup
 * mongo -> docker run
 * rabbitmq -> local
 * components -> pm2 (run in rel mode)
 
-# Scripts
+## Scripts
 * All steps assume you are logged in as farmer
 * Script should be revision controlled in ~/config repo and symlinked out
 * Scripts should have -e flag set
 
-## Reloading components on latest master
+### Reloading components on latest master
 ```bash
 ./updateMaster
 ```
 
-## Starting all components (need to be deleted first)
+### Starting all components (need to be deleted first)
 ```bash
 ./pm2setupAll
 ```
 
-## Starting, stopping, deleting individual components
+### Starting, stopping, deleting individual components
 See [http://pm2.keymetrics.io/](pm2)
