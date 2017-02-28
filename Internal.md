@@ -8,7 +8,7 @@
 * Script should be revision controlled in ~/config repo and symlinked out
 * Scripts should have -e flag set
 
-### Reloading components on latest master
+### Reloading all components on latest master
 ```bash
 ./updateMaster
 ```
