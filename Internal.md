@@ -8,12 +8,12 @@
 * Script should be revision controlled in ~/config repo and symlinked out
 * Scripts should have -e flag set
 
-### Reloading all components on latest master
+### Recreating all components on latest master
 ```bash
 ./updateMaster
 ```
 
-### Starting all components (need to be deleted first)
+### Creating all components (need to be deleted first)
 ```bash
 ./pm2setupAll
 ```
