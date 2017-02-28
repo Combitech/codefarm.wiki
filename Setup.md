@@ -68,7 +68,7 @@ All services except *Mgmt* needs a config to go online. The config is owned by *
 cd src/scripts
 yarn create-config -- --authname <authentication name> --authpass <authentication password>
 ```
-The `--authname` and `--authpass` gives basic authentication for the UI and can be omitted
+The `--authname` and `--authpass` are optional and provide basic authentication for the UI
 
 ### Basic configuration in UI
 Navigate your browser to the UI on port 19898 on the machine where CodeFarm is set up
