@@ -1,4 +1,5 @@
-## Setup
+# Codefarm setup
+## Deployment
 * mongo -> docker run
 * rabbitmq -> local
 * components -> pm2 (run in rel mode)
@@ -24,4 +25,25 @@ See [pm2](http://pm2.keymetrics.io/)
 ### Uploading new config (patched with auth data)
 ```bash
 ./create-config-with-auth
+```
+# Wow
+## Git command line pull requests
+### Install go runtime
+```bash
+sudo apt-get install golang-go
+```
+### Install [hub](https://hub.github.com/)
+```bash
+git clone https://github.com/github/hub.git && cd hub
+script/build -o <somewhere in PATH>
+```
+### Set alias for git (optional)
+```bash
+alias git=hub
+```
+### Perform pull request
+```bash
+<commit to local branch>
+git push origin <branch>
+hub pull-request #Will ask for username/password only first time, will store a oauth token in ~/.config/hub
 ```
