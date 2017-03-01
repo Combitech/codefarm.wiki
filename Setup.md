@@ -58,7 +58,8 @@ Execute `yarn start-dev` or `npm start-dev` in `src/app/*`
 ### Start services (release mode)
 Execute `yarn start-rel` or `npm start-rel` in `src/app/*`
 ## Start services using process manager [pm2](http://pm2.keymetrics.io/)
-Execute `pm2 start npm --name <component> -- run start-rel in `src/app/*`
+Execute `pm2 start npm --name <component> -- run start-rel` in `src/app/*`
+
 You can now use pm2 stop, restart, logs to control the processes
 ## Configure
 ### Mgmt
