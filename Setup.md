@@ -62,6 +62,7 @@ Execute `pm2 start npm --name <component> -- run start-dev` in `src/app/*`
 ### Start services using [pm2](http://pm2.keymetrics.io/) (release mode)
 * Execute the `compile-client` target in the UI component (src/app/UI)
 * Execute `pm2 start npm --name <component> -- run start-rel` in `src/app/*`
+
 You can now use pm2 stop, restart, logs to control the processes
 ## Configure
 ### Mgmt
