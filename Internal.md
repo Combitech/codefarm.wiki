@@ -1,4 +1,8 @@
 # Codefarm setup
+
+## Notes
+* `mongo` is aliased to the docker mongo instance port
+
 ## Deployment
 * mongo -> docker run
 * rabbitmq -> local
