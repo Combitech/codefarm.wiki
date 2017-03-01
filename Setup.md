@@ -60,8 +60,8 @@ Execute `yarn start-rel` or `npm start-rel` in `src/app/*`
 ### Start services using [pm2](http://pm2.keymetrics.io/) (development mode)
 Execute `pm2 start npm --name <component> -- run start-dev` in `src/app/*`
 ### Start services using [pm2](http://pm2.keymetrics.io/) (release mode)
-**Observe:** For the UI component in release mode you must run `compile-client` prior to `start-rel`
-Execute `pm2 start npm --name <component> -- run start-rel` in `src/app/*`
+* Execute the `compile-client` target in the UI component (src/app/UI)
+* Execute `pm2 start npm --name <component> -- run start-rel` in `src/app/*`
 You can now use pm2 stop, restart, logs to control the processes
 ## Configure
 ### Mgmt
