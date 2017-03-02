@@ -39,7 +39,7 @@ sudo apt install golang-go
 ### Install [hub](https://hub.github.com/)
 ```bash
 git clone https://github.com/github/hub.git && cd hub
-script/build -o <somewhere in PATH>
+script/build -o <somewhere in PATH>/hub
 ```
 ### Set alias for git (optional)
 ```bash
