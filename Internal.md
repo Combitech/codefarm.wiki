@@ -13,7 +13,7 @@
 * Script should be revision controlled in ~/config repo and symlinked out
 * Scripts should have -e flag set
 
-### Recreating all components on latest master
+### Updating master and restarting all components
 ```bash
 ./updateMaster
 ```
