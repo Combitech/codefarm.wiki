@@ -51,13 +51,13 @@ alias git=hub
 git push origin <branch>
 hub pull-request #Will ask for username/password only first time, will store a oauth token in ~/.config/hub
 ```
-# Building and testing locally
-## Build locally in dev mode
+## Building and testing locally
+### Build locally in dev mode
 ```bash
 ci/cf-build.sh dev
 ```
 This will build both libs and components in dev mode
-## Test locally
+### Test locally
 ```bash
 ci/cf-test.sh dev
 ```
