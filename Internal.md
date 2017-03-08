@@ -62,3 +62,5 @@ This will build both libs and components in dev mode
 ci/cf-test.sh dev
 ```
 This will run tests on all applicable libs and components
+## Skip review
+The tag `review:approved:1` is required for CG to start. To bypass this add `SKIP_REVIEW` to the HEAD commit on the branch. You can also amend it but will need to force push the branch if amended.
