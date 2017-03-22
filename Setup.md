@@ -23,7 +23,7 @@ run `ci/cf-setup.sh` with `dev` or `rel` flag (development mode vs release mode)
 You can now use pm2 stop, restart, logs to control the processes
 ### Run a service manually
 run `yarn start-dev` or `yarn start-rel` in `src/app/<service>`
-### Run RabbitMQ and MongoDB "manually"
+### Run RabbitMQ and MongoDB manually
 ```bash
 cd src/scripts
 docker-compose up mongo rabbitmq
