@@ -15,7 +15,7 @@ When a *step* is finished all type instances included in the baseline content th
 ### Example
 The following simplified *baseline specifications* and *steps* represents the flow below
 
-![Example CI Flow](http://yuml.me/diagram/scruffy/class/[Revision]-->[Gate], [Gate]-->[Test], [Gate]-->[Build])
+![Example CI Flow](http://yuml.me/diagram/scruffy/class/[Revision]-->[Gate],[Gate]-->[Test],[Gate]-->[Build])
 
 ```js
 specifications = [ {
