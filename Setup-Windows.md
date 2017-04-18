@@ -45,3 +45,16 @@ cd src/scripts
 npm install # Install dependencies if not done before
 npm run create-config -- --config ./config_docker.json
 ```
+
+### Start *userrepo* ###
+`docker-compose up userrepo`
+
+### Start *ui* ###
+#### Create guest-account ####
+```bash
+# 1. Create guest policy
+npm run create-policy -- --id guest --description "Guest user access" --template guest
+
+# 2. Create guest user
+npm run create-user -- --id guest --name Guest --password guestguest --policy guest
+```
