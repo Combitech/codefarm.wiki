@@ -55,13 +55,23 @@ npm run create-config -- --config ./config_docker.json
 npm run create-userrepo-backend -- --id cf_internal --type dummy
 ```
 
-### Create guest-account used by UI ###
+### Create default users and policies ###
+#### Guest user used by UI ####
 ```bash
 # 1. Create guest policy
 npm run create-policy -- --id guest --description "Guest user access" --template guest
 
 # 2. Create guest user
 npm run create-user -- --id guest --name Guest --password guestguest --policy guest --backend cf_internal --no_key
+```
+
+#### Admin user ####
+```bash
+# 1. Create guest policy
+npm run create-policy -- --id super --description "Super user access" --template super
+
+# 2. Create admin user
+npm run create-user -- --id admin --name Admin --password SECRET_PASSWORD --policy super --backend cf_internal --no_key
 ```
 
 ## Start *ui* ##
