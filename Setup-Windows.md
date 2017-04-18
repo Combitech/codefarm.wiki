@@ -77,6 +77,9 @@ npm run create-user -- --id admin --name Admin --password SECRET_PASSWORD --poli
 ## Start *ui* ##
 `docker-compose up -d ui`
 
+## Start *coderepo* ##
+`docker-compose up -d coderepo`
+
 # Misc debugging #
 ## Start mongo client accessing mongo container DB ##
 ```docker-compose exec mongo mongo```
