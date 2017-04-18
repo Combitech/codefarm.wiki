@@ -84,7 +84,7 @@ npm run create-user -- --id admin --name Admin --password SECRET_PASSWORD --poli
 2. Login as user with admin rights
 3. Navigate to "top-right-menu"->Management->Code Repository Backends
 4. Click CREATE
-5. Enter name, gerrit URI of format `ssh://USER@gerrithost:port` and path to private key associated with uploaded public key for USER. (Keys can be generated with `ssh-keygen -b 4096 -f id_rsa`)
+5. Enter name, gerrit URI of format `ssh://USER@gerrithost:port` and path to private key associated with uploaded public key for USER. Store keys in `src/scripts/codeKeys` which is mounted as `/home/farmer/codeKeys` in docker container. (Keys can be generated with `ssh-keygen -b 4096 -f id_rsa`)
 6. Click Create
 
 # Misc debugging #
