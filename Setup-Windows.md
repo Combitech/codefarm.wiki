@@ -7,8 +7,8 @@
 3. Download and install [docker](http://www.docker.com). Make sure Docker is set to "Linux" container mode and that the drive where the CodeFarm repo is cloned is "Shared" in the Docker Shared Drives settings.
 4. OpenSSH to generate keys for JWT signing. _(TODO: Find other tool than cygwin OpenSSH to do this)_
 
-## Use docker-compose ##
-The CodeFarm docker-compose configuration-file `docker-compose.yml` is stored in `src/scripts`. It is assumed that all `docker-compose` commands below is run in that directory.
+## Build and start docker containers ##
+Docker-compose is used in instructions below. The CodeFarm docker-compose configuration-file `docker-compose.yml` is stored in `src/scripts`. It is assumed that all `docker-compose` commands below is run in that directory.
 
 ### Start *mongo* and *rabbitmq* ###
 `docker-compose up mongo rabbitmq`
