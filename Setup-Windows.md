@@ -77,6 +77,9 @@ npm run create-user -- --id admin --name Admin --password SECRET_PASSWORD --poli
 ## Start *ui* ##
 `docker-compose up -d ui`
 
+## Start CodeFarm support services ##
+`docker-compose up -d baselinegen flowctrl metadata dataresolve stat`
+
 ## Start *coderepo* ##
 `docker-compose up -d coderepo`
 ### Create gerrit backend ###
@@ -90,8 +93,11 @@ npm run create-user -- --id admin --name Admin --password SECRET_PASSWORD --poli
 - Path to private key associated with uploaded public key for USER. Store keys in `src/scripts/codeKeys` which is mounted as `/home/farmer/codeKeys` in docker container. (Keys can be generated with `ssh-keygen -b 4096 -f id_rsa`)
 6. Click Create
 
-## Start other CodeFarm services ##
-`docker-compose up -d baselinegen flowctrl metadata dataresolve stat`
+## Start *logrepo* ##
+`docker-compose up -d logrepo`
+### Create default backend ###
+1. 
+
 # Misc debugging #
 ## Start mongo client accessing mongo container DB ##
 ```docker-compose exec mongo mongo```
