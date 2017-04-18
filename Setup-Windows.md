@@ -49,6 +49,11 @@ npm run create-config -- --config ./config_docker.json
 ### Start *userrepo* ###
 `docker-compose up userrepo`
 
+#### Create default backend ####
+```bash
+npm run create-userrepo-backend -- --id cf_internal --type dummy
+```
+
 ### Start *ui* ###
 #### Create guest-account ####
 ```bash
@@ -56,5 +61,9 @@ npm run create-config -- --config ./config_docker.json
 npm run create-policy -- --id guest --description "Guest user access" --template guest
 
 # 2. Create guest user
-npm run create-user -- --id guest --name Guest --password guestguest --policy guest
+npm run create-user -- --id guest --name Guest --password guestguest --policy guest --backend cf_internal --no_key
 ```
+
+## Misc debugging ##
+### Start mongo client accessing mongo container DB ###
+```docker-compose exec mongo mongo```
