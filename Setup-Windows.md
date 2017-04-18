@@ -4,7 +4,7 @@
 1. Install [git](https://git-scm.com/download/win). Choose option 2 for line endings (`core.autocrlf="input"`). Settings are stored in `c:\ProgramData\Git\config`
 2. Clone repo (from cygwin bash terminal with admin rights)
 `git clone -c core.symlinks=true https;//github.com/Combitech/codefarm`
-3. Download and install [docker](http://www.docker.com). Make sure Docker is set to "Linux" container mode.
+3. Download and install [docker](http://www.docker.com). Make sure Docker is set to "Linux" container mode and that the drive where the CodeFarm repo is cloned is "Shared" in the Docker Shared Drives settings.
 4. OpenSSH to generate keys for JWT signing. _(TODO: Find other tool than cygwin OpenSSH to do this)_
 
 ## Use docker-compose ##
