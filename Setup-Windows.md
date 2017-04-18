@@ -1,32 +1,33 @@
 ***Note! work-in-progress...***
 
-## Prerequisites ##
+# Prerequisites #
 1. Install [git](https://git-scm.com/download/win). Choose option 2 for line endings (`core.autocrlf="input"`). Settings are stored in `c:\ProgramData\Git\config`
 2. Clone repo (from cygwin bash terminal with admin rights)
 `git clone -c core.symlinks=true https;//github.com/Combitech/codefarm`
 3. Download and install [docker](http://www.docker.com). Make sure Docker is set to "Linux" container mode and that the drive where the CodeFarm repo is cloned is "Shared" in the Docker Shared Drives settings.
 4. OpenSSH to generate keys for JWT signing. _(TODO: Find other tool than cygwin OpenSSH to do this)_
 
-## Build and start docker containers ##
+# Build and start docker containers #
 Docker-compose is used in instructions below. The CodeFarm docker-compose configuration-file `docker-compose.yml` is stored in `src/scripts`. It is assumed that all `docker-compose` commands below is run in that directory.
 
-### Start *mongo* and *rabbitmq* ###
-`docker-compose up mongo rabbitmq`
+## Start *mongo* and *rabbitmq* ##
+`docker-compose up -d mongo rabbitmq`
 
-### Build CodeFarm service shared images ###
-#### Bundle *libs* before building *AppNodeBase* ####
+## Build CodeFarm service shared images ##
+### Bundle *libs* before building *AppNodeBase* ###
 ```bash
 cd src/containers/AppNodeBase
 ../../bs/bundle_deps.sh
 ```
-#### Build *NodeBase* and *AppNodeBase* ####
+
+### Build *NodeBase* and *AppNodeBase* ###
 ```bash
 cd src/scripts
 docker-compose build nodebase appnodebase
 ```
 
-### Start *mgmt* ###
-#### Generate keys for JWT signing ####
+## Start *mgmt* ##
+### Generate keys for JWT signing ###
 ```bash
 cd src/scripts
 mkdir jwtKeys
@@ -34,10 +35,10 @@ ssh-keygen -t rsa -b 4096 -f jwtKeys/id_rsa
 # Convert public key to PEM format
 openssl rsa -in jwtKeys/id_rsa -pubout -outform PEM -out jwtKeys/id_rsa.pem.pub
 ```
-#### Build, create and start ####
-`docker-compose up mgmt`
+### Build, create and start ###
+`docker-compose up -d mgmt`
 
-#### Create CodeFarm configuration ####
+### Create CodeFarm configuration ###
 1. Edit `src/scripts/config_docker.json`
 2. Give configuration to *mgmt*
 ```bash
@@ -46,16 +47,15 @@ npm install # Install dependencies if not done before
 npm run create-config -- --config ./config_docker.json
 ```
 
-### Start *userrepo* ###
-`docker-compose up userrepo`
+## Start *userrepo* ##
+`docker-compose up -d userrepo`
 
-#### Create default backend ####
+### Create default backend ###
 ```bash
 npm run create-userrepo-backend -- --id cf_internal --type dummy
 ```
 
-### Start *ui* ###
-#### Create guest-account ####
+### Create guest-account used by UI ###
 ```bash
 # 1. Create guest policy
 npm run create-policy -- --id guest --description "Guest user access" --template guest
@@ -64,6 +64,9 @@ npm run create-policy -- --id guest --description "Guest user access" --template
 npm run create-user -- --id guest --name Guest --password guestguest --policy guest --backend cf_internal --no_key
 ```
 
-## Misc debugging ##
-### Start mongo client accessing mongo container DB ###
+## Start *ui* ##
+`docker-compose up -d ui`
+
+# Misc debugging #
+## Start mongo client accessing mongo container DB ##
 ```docker-compose exec mongo mongo```
