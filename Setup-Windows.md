@@ -88,7 +88,8 @@ npm run create-user -- --id admin --name Admin --password SECRET_PASSWORD --poli
 5. Enter backend info:
 - Name
 - Gerrit URI of format `ssh://USER@gerrithost:port`. Note that coderepo docker container must be configured to be able to access gerrithost.
-- Path to private key associated with uploaded public key for USER. Store keys in `src/scripts/codeKeys` which is mounted as `/home/farmer/codeKeys` in docker container. (Keys can be generated with `ssh-keygen -b 4096 -f id_rsa`)
+- Path to private key associated with uploaded public key for USER.
+  - Store keys in `src/scripts/codeKeys` which is mounted as `/home/farmer/codeKeys` in docker container. (Keys can be generated with `ssh-keygen -b 4096 -f id_rsa`)
 6. Click CREATE
 
 ## Start *logrepo* ##
@@ -159,13 +160,18 @@ Note that `docker-compose.yml` specifies docker data-volume *artifactvolume* mou
 5. Enter slave info:
 - Name
 - Backend (select backend created above)
-- URI of format `ssh://USER@hostname:port/path_to_slave_workspaces`. Note that local windows machine is accessible through IP address specified in Docker Settings->Network "Subnet Address". To debug connection exec `docker-compose exec exec bash` and do `ssh USER@hostname_ip` until you find correct IP address. If slave is a windows machine, path_to_slave_workspace needs to be of format `c:\this\is\a\path`.
-- Path to private key associated with uploaded public key for USER. Store keys in `src/scripts/execKeys` which is mounted as `/home/farmer/execKeys` in docker container. (Keys can be generated with `ssh-keygen -b 4096 -f id_rsa`)
+- URI of format `ssh://USER@hostname:port/path_to_slave_workspaces`. 
+  - Note: If exec demo slave below is used, use URI `ssh://farmer@execslave:22/home/farmer/data`
+  - Note: Local windows machine is accessible through IP address specified in Docker Settings->Network "Subnet Address". To debug connection run `docker-compose exec exec bash` and do `ssh USER@hostname_ip` until you find correct IP address.
+  - Note: If slave is a windows machine, path_to_slave_workspace needs to be of format `c:\this\is\a\path`.
+- Path to private key associated with uploaded public key for USER.
+  - Store keys in `src/scripts/execKeys` which is mounted as `/home/farmer/execKeys` in docker container. (Keys can be generated with `ssh-keygen -b 4096 -f id_rsa`)
 6. Click CREATE
 
 ### Start demo slave in docker container ###
 1. Copy public key contents associated with private key configured for exec slave to `src/containers/ExecSlave/authorized_keys`.
 2. `docker-compose up -d execslave`
+3. Use slave URI `ssh://farmer@execslave:22/home/farmer/data` in slave configuration.
 
 # Misc debugging #
 ## Start mongo client accessing mongo container DB ##
