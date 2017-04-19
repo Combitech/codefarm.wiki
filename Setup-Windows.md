@@ -1,5 +1,3 @@
-***Note! work-in-progress...***
-
 # Prerequisites #
 1. Install [git](https://git-scm.com/download/win). Choose option 2 for line endings (`core.autocrlf="input"`). Settings are stored in `c:\ProgramData\Git\config`
 2. Clone repo (from cygwin bash terminal with admin rights)
