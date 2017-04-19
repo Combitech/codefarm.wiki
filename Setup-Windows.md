@@ -96,24 +96,34 @@ npm run create-user -- --id admin --name Admin --password SECRET_PASSWORD --poli
 ## Start *logrepo* ##
 `docker-compose up -d logrepo`
 
-Note that `docker-compose.yml` specifies docker data-volume *logvolume* mounted at `/logs`.
+Note that `docker-compose.yml` specifies docker data-volume *logvolume* mounted at `/home/farmer/data`.
 
-### Create Default backend ###
+### Create backend ###
 #### Filesystem backend example ####
 1. Navigate browser to CodeFarm UI
 2. Login as user with admin rights
 3. Navigate to "top-right-menu"->Management->Log Repository Backends
 4. Click CREATE
 5. Enter backend info:
-- Name: "Default"
+- Name: "fs"
 - Backend type: "Filesystem"
-- Path to store repositories: "/logs" (data-volume *logvolume*)
+- Path to store repositories: "/home/farmer/data" (data-volume *logvolume*)
+6. Click CREATE
+
+### Create Default log repository ###
+1. Navigate browser to CodeFarm UI
+2. Login as user with admin rights
+3. Navigate to "top-right-menu"->Administration->Log Repositories
+4. Click CREATE
+5. Enter repository info:
+- Name: "Default" *(Note that the repository named Default is used when logs are stored with no repository specified)*
+- Backend type
 6. Click CREATE
 
 ## Start *artifactrepo* ##
 `docker-compose up -d artifactrepo`
 
-Note that `docker-compose.yml` specifies docker data-volume *artifactvolume* mounted at `/artifacts`.
+Note that `docker-compose.yml` specifies docker data-volume *artifactvolume* mounted at `/home/farmer/data`.
 
 ### Create backend ###
 #### Filesystem backend example ####
@@ -124,7 +134,35 @@ Note that `docker-compose.yml` specifies docker data-volume *artifactvolume* mou
 5. Enter backend info:
 - Name
 - Backend type: "Filesystem"
-- Path to store repositories: "/artifacts" (data-volume *artifactvolume*)
+- Path to store repositories: "/home/farmer/data" (data-volume *artifactvolume*)
+6. Click CREATE
+
+## Start *exec* ##
+`docker-compose up -d exec`
+
+### Create backend ###
+#### Direct SSH backend example ####
+1. Navigate browser to CodeFarm UI
+2. Login as user with admin rights
+3. Navigate to "top-right-menu"->Management->Execution Backends
+4. Click CREATE
+5. Enter backend info:
+- Name
+- Backend type: "Direct"
+- Path to private key associated with uploaded public key for USER. Store keys in `src/scripts/execKeys` which is mounted as `/home/farmer/execKeys` in docker container. (Keys can be generated with `ssh-keygen -b 4096 -f id_rsa`)
+6. Click CREATE
+
+### Create slave ###
+#### SSH slave example ####
+1. Navigate browser to CodeFarm UI
+2. Login as user with admin rights
+3. Navigate to "top-right-menu"->Administration->Slaves
+4. Click CREATE
+5. Enter slave info:
+- Name
+- Backend (select backend created above)
+- URI of format `ssh://USER@hostname:port/path_to_slave_workspaces`. Note that local windows machine is accessible through IP address specified in Docker Settings->Network "Subnet Address". To debug connection exec `docker-compose exec exec bash` and do `ssh USER@hostname_ip` until you find correct IP address. If slave is a windows machine, path_to_slave_workspace needs to be of format `c:\this\is\a\path`.
+- Path to private key associated with uploaded public key for USER. Store keys in `src/scripts/execKeys` which is mounted as `/home/farmer/execKeys` in docker container. (Keys can be generated with `ssh-keygen -b 4096 -f id_rsa`)
 6. Click CREATE
 
 # Misc debugging #
