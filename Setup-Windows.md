@@ -163,6 +163,10 @@ Note that `docker-compose.yml` specifies docker data-volume *artifactvolume* mou
 - Path to private key associated with uploaded public key for USER. Store keys in `src/scripts/execKeys` which is mounted as `/home/farmer/execKeys` in docker container. (Keys can be generated with `ssh-keygen -b 4096 -f id_rsa`)
 6. Click CREATE
 
+### Start demo slave in docker container ###
+1. Copy public key contents associated with private key configured for exec slave to `src/containers/ExecSlave/authorized_keys`.
+2. `docker-compose up -d execslave`
+
 # Misc debugging #
 ## Start mongo client accessing mongo container DB ##
 ```docker-compose exec mongo mongo```
