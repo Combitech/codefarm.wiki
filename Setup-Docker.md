@@ -4,12 +4,14 @@
 2. docker
 3. docker-compose
 4. OpenSSH to generate keys (eg. JWT signing)
+5. nodejs 7.6 or later (to run setup-scripts) _(TODO: Run setup-scripts within Docker)_
 ## Windows ##
 1. Install [git](https://git-scm.com/download/win). Choose option 2 for line endings (`core.autocrlf="input"`). Settings are stored in `c:\ProgramData\Git\config`
 2. Clone repo (from cygwin bash terminal with admin rights)
 `git clone -c core.symlinks=true https;//github.com/Combitech/codefarm`
 3. Download and install [docker](http://www.docker.com). Make sure Docker is set to "Linux" container mode and that the drive where the CodeFarm repo is cloned is "Shared" in the Docker Shared Drives settings.
 4. OpenSSH to generate keys (eg. JWT signing) _(TODO: Find other tool than cygwin OpenSSH to do this)_
+6. nodejs 7.6 or later (to run setup-scripts) _(TODO: Run setup-scripts within Docker)_
 
 # Build and start docker containers #
 Docker-compose is used in instructions below. The CodeFarm docker-compose configuration-file `docker-compose.yml` is stored in `src/scripts`. It is assumed that all `docker-compose` commands below is run in that directory.
