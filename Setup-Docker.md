@@ -181,6 +181,15 @@ Note that `docker-compose.yml` specifies docker data-volume *artifactvolume* mou
 2. `docker-compose up -d execslave`
 3. Use slave URI `ssh://farmer@execslave:22/home/farmer/data` in slave configuration.
 
+### Scaling number of slaves ###
+If *execslave* is started via docker, docker-compose can scale the number of containers running *execslave*.
+
+For example in order to run 4 instances of *execslave*, run command `docker-compose scale execslave=4`.
+
+Since *execslave* is added as a link in docker-compose configuration for *exec*, the *execslave* instances is accessible as `execslave_N` where N is 1,2,3,4 from within the *exec* container. This means that the slave URIs shall be set to `ssh://farmer@execslave_N:22/home/farmer/data`.
+
+To view container links, execute: `docker inspect --format '{{join .NetworkSettings.Networks.scripts_default.Links "\n"}}' scripts_exec_1`
+
 # Misc debugging #
 ## Start mongo client accessing mongo container DB ##
 ```docker-compose exec mongo mongo```
