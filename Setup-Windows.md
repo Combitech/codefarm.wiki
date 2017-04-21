@@ -1,1 +1,1 @@
-See [[Setup Docker]] instead.
+**Note! The contents of this page has been merged into [[Setup Docker]].**
