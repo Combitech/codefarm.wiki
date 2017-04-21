@@ -44,6 +44,9 @@ openssl rsa -in jwtKeys/id_rsa -pubout -outform PEM -out jwtKeys/id_rsa.pem.pub
 ### Build, create and start ###
 `docker-compose up -d mgmt`
 
+*Note! If mgmt fails to read keys in jwtKeys due to permission problems, change ownership of files in host filesystem to the same UID as the farmer user within the docker container.*
+`sudo chown -R 999:999 src/scripts/jwtKeys` _(TODO: Find a better solution for this, perhaps keys shall be put in a data-volume)_
+
 ### Create CodeFarm configuration ###
 1. Edit `src/scripts/config_docker.json`
 2. Give configuration to *mgmt*
