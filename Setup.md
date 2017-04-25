@@ -5,6 +5,7 @@
 * [Yarn](https://yarnpkg.com)
 * [docker-compose version 1.9.0](https://docs.docker.com/compose/install/) or later
 * [CodeFarm](https://github.com/Combitech/codefarm/) repo cloned
+* [PM2](http://pm2.keymetrics.io/)
 
 All following instructions assume `CWD` is the root directory of the cloned CodeFarm repo.
 
