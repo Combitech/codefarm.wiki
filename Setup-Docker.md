@@ -50,12 +50,12 @@ Example command: `sudo chown -R 999:999 src/scripts/jwtKeys`
 _(TODO: Find a better solution for this, perhaps keys shall be put in a data-volume)_
 
 ### Create CodeFarm configuration ###
-1. Edit `src/scripts/config_docker.json`
+1. Edit `src/scripts/config.json`
 2. Give configuration to *mgmt*
 ```bash
 cd src/scripts
 npm install # Install dependencies if not done before
-npm run create-config -- --config ./config_docker.json
+npm run create-config -- --config ./config.json
 ```
 
 ## Start *userrepo* ##
