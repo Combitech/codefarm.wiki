@@ -162,6 +162,7 @@ Note that `docker-compose.yml` specifies docker data-volume *artifactvolume* mou
 - Name
 - Backend type: "Direct"
 - Path to private key associated with uploaded public key for USER. Store keys in `src/scripts/execKeys` which is mounted as `/home/farmer/execKeys` in docker container. (Keys can be generated with `ssh-keygen -b 4096 -f id_rsa`)
+- Username to login as
 6. Click CREATE
 
 ### Create slave ###
@@ -173,12 +174,10 @@ Note that `docker-compose.yml` specifies docker data-volume *artifactvolume* mou
 5. Enter slave info:
 - Name
 - Backend (select backend created above)
-- URI of format `ssh://USER@hostname:port/path_to_slave_workspaces`. 
+- URI of format `ssh://hostname:port/path_to_slave_workspaces`. 
   - Note: If exec demo slave below is used, use URI `ssh://farmer@execslave:22/home/farmer/data`
   - Note: Local windows machine is accessible through IP address specified in Docker Settings->Network "Subnet Address". To debug connection run `docker-compose exec exec bash` and do `ssh USER@hostname_ip` until you find correct IP address.
   - Note: If slave is a windows machine, path_to_slave_workspace needs to be of format `c:\this\is\a\path`.
-- Path to private key associated with uploaded public key for USER.
-  - Store keys in `src/scripts/execKeys` which is mounted as `/home/farmer/execKeys` in docker container. (Keys can be generated with `ssh-keygen -b 4096 -f id_rsa`)
 6. Click CREATE
 
 ### Start demo slave in docker container ###
