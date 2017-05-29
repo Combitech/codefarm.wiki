@@ -16,6 +16,10 @@
 # Build and start docker containers #
 Docker-compose is used in instructions below. The CodeFarm docker-compose configuration-file `docker-compose.yml` is stored in `src/scripts`. It is assumed that all `docker-compose` commands below is run in that directory.
 
+If behind proxy and network access is needed during build of docker image, run docker-compose build with build-args:
+
+`docker-compose build --build-arg http_proxy=$HTTP_PROXY --build-arg https-proxy=$HTTPS_PROXY <SERVICE>`
+
 ## Start *mongo* and *rabbitmq* ##
 `docker-compose up -d mongo rabbitmq`
 
