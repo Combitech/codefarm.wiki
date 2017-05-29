@@ -18,7 +18,7 @@ Docker-compose is used in instructions below. The CodeFarm docker-compose config
 
 If behind proxy and network access is needed during build of docker image, run docker-compose build with build-args:
 
-`docker-compose build --build-arg http_proxy=$HTTP_PROXY --build-arg https-proxy=$HTTPS_PROXY <SERVICE>`
+`docker-compose build --build-arg http_proxy=$HTTP_PROXY --build-arg https_proxy=$HTTPS_PROXY <SERVICE>`
 
 ## Start *mongo* and *rabbitmq* ##
 `docker-compose up -d mongo rabbitmq`
