@@ -1,3 +1,9 @@
+
+***
+_**Note! This page needs to be updated with information regarding howto configure CodeFarm, see [[Setup Docker]] page for now.**_
+***
+
+
 # Setup
 
 ## Prerequisites
