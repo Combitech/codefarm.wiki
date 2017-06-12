@@ -185,7 +185,7 @@ Note that `docker-compose.yml` specifies docker data-volume *artifactvolume* mou
 6. Click CREATE
 
 ### Start demo slave in docker container ###
-1. Copy public key contents associated with private key configured for exec slave to `src/containers/ExecSlave/authorized_keys`.
+1. Copy public and private keys configured for exec slave to `src/containers/ExecSlave/id_rsa` and `src/containers/ExecSlave/id_rsa.pub`.
 2. `docker-compose up -d execslave`
 3. Use slave URI `ssh://farmer@execslave:22/home/farmer/data` in slave configuration.
 
