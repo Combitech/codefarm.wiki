@@ -1,0 +1,2 @@
+# General
+UI looks for plugins (directories containing an index.js file) in specified directories. By default directory `UI/client/plugins` is searched. More directories to look in can be added by command-line argument `--pluginSearchPath`.
