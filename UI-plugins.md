@@ -7,7 +7,7 @@ The `index.js` files of the found plugins is added as entry-points in the webpac
 `UI/client/lib/plugin_util.js` is the interface between the UI and the plugins and vice versa.
 1. Each plugin must call `registerPlugin()` from `plugin_util` to register itself.
 2. UI `client.js` will start all plugins by calling `startPlugins()` from `plugin_util`.
-3. Now the plugin is ready to be used by UI client components.
+3. Now the plugin is ready to be used by UI client components. Currently the client components uses `getPluginProp(key)` for getting plugin properties.
 
 ## Plugin API
 ### `registerPlugin(name, PluginClass)`
